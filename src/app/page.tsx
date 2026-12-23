@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { SampleNotice } from "@/components/SampleNotice";
-import { SeriesRoute } from "@/components/SeriesRoute";
 import { VideoCard } from "@/components/VideoCard";
-import { getSeriesVideos, SERIES_LIST } from "@/data/series";
 import { getAllVideos } from "@/lib/youtube";
 
 const BOARD_ROWS = 4;
@@ -18,7 +16,7 @@ export default async function HomePage() {
     <>
       <Hero latest={videos.slice(0, BOARD_ROWS)} />
 
-      <div className="mx-auto max-w-6xl space-y-20 px-4 pt-4 pb-12 sm:space-y-28 sm:px-6">
+      <div className="mx-auto max-w-6xl space-y-20 px-4 pt-16 pb-12 sm:space-y-28 sm:px-6 sm:pt-24">
         {isSample && <SampleNotice />}
 
         {shorts.length > 0 && (
@@ -38,25 +36,6 @@ export default async function HomePage() {
             </div>
           </section>
         )}
-
-        {SERIES_LIST.map((series) => {
-          const episodes = getSeriesVideos(series, videos);
-          if (episodes.length === 0) return null;
-          return (
-            <section key={series.slug} className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-              <div>
-                <h2 className="display text-4xl sm:text-6xl">
-                  The {series.title} line
-                </h2>
-                <p className="mt-4 max-w-md text-lg text-mist">{series.description}</p>
-                <Link href={`/series/${series.slug}`} className="btn btn-lime mt-6">
-                  Open the series
-                </Link>
-              </div>
-              <SeriesRoute videos={episodes} />
-            </section>
-          );
-        })}
 
         {longVideos.length > 0 && (
           <section>

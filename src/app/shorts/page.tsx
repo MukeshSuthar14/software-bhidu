@@ -6,7 +6,7 @@ import { getAllVideos } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Shorts",
-  description: "Quick backend tips in 9:16 reels and shorts.",
+  description: "Quick backend, protocol, and system design tips in 9:16 reels and shorts.",
 };
 
 export default async function ShortsPage() {
@@ -15,7 +15,7 @@ export default async function ShortsPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <PageHeader title="Shorts" description="One backend tip at a time, each under 60 seconds.">
+      <PageHeader title="Shorts" description="One backend or protocol tip at a time, each under 60 seconds — seedha point pe.">
         {isSample && <SampleNotice />}
       </PageHeader>
 

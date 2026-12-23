@@ -6,7 +6,7 @@ import { getAllVideos } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Videos",
-  description: "Long-form backend engineering tutorials from software.bhidu.",
+  description: "Full-length backend engineering, system design, and AI engineering breakdowns from software.bhidu.",
 };
 
 export default async function VideosPage() {
@@ -15,7 +15,7 @@ export default async function VideosPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <PageHeader title="Videos" description="Longer breakdowns of databases, APIs and architecture.">
+      <PageHeader title="Videos" description="Deep dives into databases, APIs, system design, and production bugs — bina boring theory.">
         {isSample && <SampleNotice />}
       </PageHeader>
 

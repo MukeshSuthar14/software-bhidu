@@ -8,7 +8,7 @@ export function Footer() {
         <div>
           <p className="display text-4xl sm:text-5xl">Next one&apos;s coming, bhidu.</p>
           <p className="mt-3 text-lg text-mist">
-            Follow along for short, practical backend tips.
+            Desi backend, system design, and prod debugging — short, punchy, zero fluff.
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-7 gap-y-3 text-lg font-semibold">
@@ -23,8 +23,8 @@ export function Footer() {
             </a>
           </li>
           <li>
-            <Link href="/checklist" className="text-link">
-              Slow API checklist
+            <Link href="/about" className="text-link">
+              About Bhidu
             </Link>
           </li>
         </ul>

@@ -20,23 +20,24 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "software.bhidu — Backend made simple",
+    default: "software.bhidu — Backend & System Design, bina boring theory",
     template: "%s | software.bhidu",
   },
   description:
-    "Backend tips in reels and shorts. Databases, APIs, caching, and system design made simple.",
+    "Desi backend engineering, system design, protocols, and AI engineering explained in Hinglish reels and shorts — bina boring theory.",
   openGraph: {
-    title: "software.bhidu — Backend made simple",
+    title: "software.bhidu — Backend & System Design, bina boring theory",
     description:
-      "Backend tips in reels and shorts. Databases, APIs, caching, and system design made simple.",
+      "Desi backend engineering, system design, protocols, and AI engineering explained in Hinglish reels and shorts — bina boring theory.",
     url: siteUrl,
     siteName: "software.bhidu",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "software.bhidu — Backend made simple",
-    description: "Backend tips in reels and shorts.",
+    title: "software.bhidu — Backend & System Design, bina boring theory",
+    description:
+      "Desi backend engineering, system design, and protocols in Hinglish reels and shorts.",
   },
 };
 

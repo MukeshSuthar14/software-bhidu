@@ -1,14 +1,43 @@
 @import "tailwindcss";
 
+:root {
+  /* Core Brand Constants */
+  --bhidu-lime: #B6FF00;        /* Primary brand highlight / CTA */
+  --bhidu-lime-neon: #39FF14;   /* Earlier terminal accent */
+  --bhidu-lime-deep: #65A30D;   /* Accessible lime on light bg */
+  --bhidu-amber: #F59E0B;       /* Mascot hoodie / logo ring / warnings */
+  /* Dark Terminal Theme */
+  --bg-dark: #141923;           /* Navy-slate page bg */
+  --surface-dark: #1D2733;      /* Card / code block bg */
+  --surface-card: #1F2328;      /* Elevated card */
+  --border-dark: #2C3238;       /* Subtle divider */
+  --text-light: #FFFFFF;
+  --text-muted-dark: #AEB5BC;
+  --ink-on-lime: #0E1012;       /* Text inside lime buttons */
+  /* Light Studio / Blueprint Theme */
+  --bg-light-top: #F4F7FC;      /* Blueprint slate */
+  --bg-light-bottom: #E5EDF8;
+  --bg-cream-top: #FBF9F1;      /* Arcade paper cream */
+  --bg-cream-bottom: #F1ECDC;
+  --ink-dark: #0F172A;
+  --ink-muted: #475569;
+  /* Semantic / Topic Accents */
+  --danger-red: #E11D48;        /* Also #FF4D4D / #FF5C5C */
+  --safe-emerald: #10B981;
+  --proto-sky: #4CC9F0;         /* Also #0284C7 / #2563EB */
+  --data-teal: #2EE6C5;         /* Also #0D9488 */
+  --ai-violet: #9B8CFF;         /* Also #7C3AED */
+}
+
 @theme inline {
-  --color-night: #0f2a22;
-  --color-panel: #17382e;
-  --color-rule: #2f5749;
-  --color-lime: #a3e635;
-  --color-chalk: #f1f7e9;
-  --color-mist: #a9c2b5;
-  --color-board: #06100c;
-  --color-led: #ffb627;
+  --color-night: var(--bg-dark);
+  --color-panel: var(--surface-dark);
+  --color-rule: var(--border-dark);
+  --color-lime: var(--bhidu-amber);
+  --color-chalk: var(--text-light);
+  --color-mist: var(--text-muted-dark);
+  --color-board: var(--ink-on-lime);
+  --color-led: var(--bhidu-lime);
   --font-sans: var(--font-anek), system-ui, sans-serif;
   --font-led: var(--font-doto), ui-monospace, monospace;
 }
@@ -93,7 +122,7 @@
 
   .checkbox:checked {
     background: var(--color-lime)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2306100c' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230E1012' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 

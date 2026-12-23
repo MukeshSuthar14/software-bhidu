@@ -21,8 +21,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "48px 72px 72px",
-          background: "#a3e635",
-          color: "#06100c",
+          background: "#B6FF00",
+          color: "#0E1012",
         }}
       >
         <div style={{ fontSize: 290, letterSpacing: -6, lineHeight: 1 }}>Dekh Bhidu</div>
@@ -30,8 +30,8 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            background: "#06100c",
-            color: "#ffb627",
+            background: "#141923",
+            color: "#F59E0B",
             fontSize: 60,
             padding: "36px 44px",
           }}

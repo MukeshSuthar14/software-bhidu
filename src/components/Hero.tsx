@@ -15,15 +15,15 @@ export function Hero({ latest }: { latest: VideoItem[] }) {
             </h1>
             <div className="mt-5 flex flex-col gap-6 pb-10 lg:flex-row lg:items-center lg:gap-12">
               <p className="max-w-lg text-xl leading-snug font-medium sm:text-2xl">
-                Backend made simple. Databases, APIs, caching and queues,
-                explained in the time between two stations.
+                Backend &amp; System Design — bina boring theory. Databases, APIs,
+                protocols, and AI engineering explained with desi metaphors.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/shorts" className="btn btn-ink">
                   Watch shorts
                 </Link>
-                <Link href="/checklist" className="btn">
-                  Slow API checklist
+                <Link href="/videos" className="btn">
+                  Watch videos
                 </Link>
               </div>
             </div>
