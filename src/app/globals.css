@@ -1,52 +1,125 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0b0b0b;
-  --foreground: #f4f4f5;
-  --accent: #a3e635;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --color-night: #0f2a22;
+  --color-panel: #17382e;
+  --color-rule: #2f5749;
+  --color-lime: #a3e635;
+  --color-chalk: #f1f7e9;
+  --color-mist: #a9c2b5;
+  --color-board: #06100c;
+  --color-led: #ffb627;
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --font-led: var(--font-doto), ui-monospace, monospace;
 }
 
-html {
-  background-color: #0b0b0b;
-  color: #f4f4f5;
+@layer base {
+  :root {
+    --focus-ring: var(--color-lime);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-chalk);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-led);
+    color: var(--color-board);
+  }
 }
 
-body {
-  background-color: #0b0b0b;
-  color: #f4f4f5;
-  font-family: var(--font-sans), system-ui, sans-serif;
+@layer components {
+  .lime-field {
+    --focus-ring: var(--color-board);
+    background-color: var(--color-lime);
+    color: var(--color-board);
+  }
+
+  .display {
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .led {
+    color: var(--color-led);
+    font-family: var(--font-led);
+    font-weight: 900;
+  }
+
+  .btn {
+    align-items: center;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    display: inline-flex;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 0.5rem 1.25rem 0.25rem;
+    text-underline-offset: 4px;
+  }
+
+  .btn:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .btn-lime {
+    background-color: var(--color-lime);
+    border-color: var(--color-lime);
+    color: var(--color-board);
+  }
+
+  .btn-ink {
+    background-color: var(--color-board);
+    border-color: var(--color-board);
+    color: var(--color-lime);
+  }
+
+  .checkbox {
+    appearance: none;
+    border: 3px solid var(--color-lime);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .checkbox:checked {
+    background: var(--color-lime)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2306100c' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 4px;
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-terminal {
-  font-family: var(--font-mono), monospace;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .board-row {
+    animation: board-write 600ms steps(24) both;
+    animation-delay: calc(var(--row) * 140ms + 150ms);
+  }
 
-.video-card {
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-}
-
-.video-card:hover {
-  border-color: rgba(163, 230, 53, 0.7);
-  box-shadow: 0 0 24px rgba(163, 230, 53, 0.18);
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .video-card,
-  .video-card:hover {
-    transition: none;
-    transform: none;
+  @keyframes board-write {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
   }
 }

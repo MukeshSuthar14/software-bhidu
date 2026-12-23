@@ -1,4 +1,4 @@
-import type { SeriesConfig } from "@/types/video";
+import type { SeriesConfig, VideoItem } from "@/types/video";
 
 export const SERIES_LIST: SeriesConfig[] = [
   {
@@ -17,4 +17,14 @@ export const SERIES_LIST: SeriesConfig[] = [
 
 export function getSeriesBySlug(slug: string): SeriesConfig | undefined {
   return SERIES_LIST.find((series) => series.slug === slug);
+}
+
+export function getSeriesVideos(
+  series: SeriesConfig,
+  videos: VideoItem[]
+): VideoItem[] {
+  const videoMap = new Map(videos.map((v) => [v.id, v]));
+  return series.videoIds
+    .map((id) => videoMap.get(id))
+    .filter((v): v is VideoItem => Boolean(v));
 }

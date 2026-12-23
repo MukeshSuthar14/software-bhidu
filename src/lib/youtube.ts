@@ -224,3 +224,7 @@ export function formatDuration(isoDuration: string): string {
     ? `${hours}:${pad(minutes)}:${pad(seconds)}`
     : `${minutes}:${pad(seconds)}`;
 }
+
+export function displayTitle(title: string): string {
+  return title.replace(/\s*#shorts\b/gi, "").trim() || title;
+}

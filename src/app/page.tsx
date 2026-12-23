@@ -1,109 +1,79 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { SampleNotice } from "@/components/SampleNotice";
+import { SeriesRoute } from "@/components/SeriesRoute";
 import { VideoCard } from "@/components/VideoCard";
-import { SERIES_LIST } from "@/data/series";
+import { getSeriesVideos, SERIES_LIST } from "@/data/series";
 import { getAllVideos } from "@/lib/youtube";
+
+const BOARD_ROWS = 4;
+const SECTION_ITEMS = 3;
 
 export default async function HomePage() {
   const { videos, isSample } = await getAllVideos();
-  const latestSix = videos.slice(0, 6);
-
-  const instagramUrl =
-    process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/software.bhidu";
-  const youtubeUrl =
-    process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/@software_bhidu";
+  const shorts = videos.filter((v) => v.isShort).slice(0, SECTION_ITEMS);
+  const longVideos = videos.filter((v) => !v.isShort).slice(0, SECTION_ITEMS);
 
   return (
-    <div>
-      <Hero />
+    <>
+      <Hero latest={videos.slice(0, BOARD_ROWS)} />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-center justify-between gap-4">
-          <div>
-            <h2 className="font-terminal text-xl font-bold text-zinc-100 sm:text-2xl">
-              &gt; Latest Drops
-            </h2>
-            {isSample && (
-              <p className="mt-1 text-xs text-zinc-500">
-                Showing sample data (add YOUTUBE_API_KEY in .env.local for live
-                videos).
-              </p>
-            )}
-          </div>
-          <Link
-            href="/videos"
-            className="font-terminal text-xs text-[#A3E635] hover:underline sm:text-sm"
-          >
-            All videos &rarr;
-          </Link>
-        </div>
+      <div className="mx-auto max-w-6xl space-y-20 px-4 pt-4 pb-12 sm:space-y-28 sm:px-6">
+        {isSample && <SampleNotice />}
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {latestSix.map((video) => (
-            <VideoCard key={video.id} video={video} />
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-zinc-800/80 bg-zinc-950/50 py-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="font-terminal mb-6 text-xl font-bold text-zinc-100 sm:text-2xl">
-            &gt; Series
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {SERIES_LIST.map((series) => (
-              <Link
-                key={series.slug}
-                href={`/series/${series.slug}`}
-                className="video-card rounded-xl border border-zinc-800 bg-[#0B0B0B] p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-terminal text-lg font-bold text-[#A3E635]">
-                    {series.title}
-                  </h3>
-                  <span className="font-terminal text-xs text-zinc-500">
-                    {series.videoIds.length} episodes
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-zinc-400">
-                  {series.description}
-                </p>
+        {shorts.length > 0 && (
+          <section className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
+            <div>
+              <h2 className="display text-4xl sm:text-6xl">
+                Fast: one tip, under a minute
+              </h2>
+              <Link href="/shorts" className="text-link mt-6 inline-block text-lg font-semibold text-lime">
+                See all shorts
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
+            <div className="grid grid-cols-2 gap-4 max-sm:[&>:nth-child(3)]:hidden sm:grid-cols-3 sm:gap-5">
+              {shorts.map((video) => (
+                <VideoCard key={video.id} video={video} variant="short" />
+              ))}
+            </div>
+          </section>
+        )}
 
-      <section className="border-t border-zinc-800/80 py-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <h2 className="font-terminal text-xl font-bold text-zinc-100">
-              &gt; Follow software.bhidu
-            </h2>
-            <p className="mt-1 text-sm text-zinc-400">
-              Daily backend tips in 60 seconds.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-zinc-700 px-4 py-2 font-terminal text-sm text-zinc-200 transition-colors hover:border-[#A3E635] hover:text-[#A3E635]"
-            >
-              Instagram
-            </a>
-            <a
-              href={youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md bg-[#A3E635] px-4 py-2 font-terminal text-sm font-bold text-[#0B0B0B] transition-opacity hover:opacity-90"
-            >
-              YouTube
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+        {SERIES_LIST.map((series) => {
+          const episodes = getSeriesVideos(series, videos);
+          if (episodes.length === 0) return null;
+          return (
+            <section key={series.slug} className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+              <div>
+                <h2 className="display text-4xl sm:text-6xl">
+                  The {series.title} line
+                </h2>
+                <p className="mt-4 max-w-md text-lg text-mist">{series.description}</p>
+                <Link href={`/series/${series.slug}`} className="btn btn-lime mt-6">
+                  Open the series
+                </Link>
+              </div>
+              <SeriesRoute videos={episodes} />
+            </section>
+          );
+        })}
+
+        {longVideos.length > 0 && (
+          <section>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-4xl sm:text-6xl">Slow: the full breakdown</h2>
+              <Link href="/videos" className="text-link text-lg font-semibold text-lime">
+                See all videos
+              </Link>
+            </div>
+            <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+              {longVideos.map((video) => (
+                <VideoCard key={video.id} video={video} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </>
   );
 }

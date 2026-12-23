@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { VideoCard } from "@/components/VideoCard";
-import { getSeriesBySlug } from "@/data/series";
+import { PageHeader } from "@/components/PageHeader";
+import { SampleNotice } from "@/components/SampleNotice";
+import { SeriesRoute } from "@/components/SeriesRoute";
+import { getSeriesBySlug, getSeriesVideos } from "@/data/series";
 import { getAllVideos } from "@/lib/youtube";
 
 interface SeriesPageProps {
@@ -30,40 +32,22 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
     notFound();
   }
 
-  const { videos } = await getAllVideos();
-  const videoMap = new Map(videos.map((v) => [v.id, v]));
-  const orderedVideos = series.videoIds
-    .map((id) => videoMap.get(id))
-    .filter((v): v is NonNullable<typeof v> => Boolean(v));
+  const { videos, isSample } = await getAllVideos();
+  const episodes = getSeriesVideos(series, videos);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="mb-8">
-        <p className="font-terminal text-xs uppercase tracking-wider text-zinc-500">
-          Series
-        </p>
-        <h1 className="font-terminal mt-1 text-2xl font-bold text-[#A3E635] sm:text-3xl">
-          &gt; {series.title}
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-          {series.description}
-        </p>
-      </div>
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <PageHeader title={series.title} description={series.description}>
+        {isSample && <SampleNotice />}
+      </PageHeader>
 
-      {orderedVideos.length === 0 ? (
-        <p className="text-sm text-zinc-400">
-          No matching videos found for this series yet.
+      {episodes.length === 0 ? (
+        <p className="text-lg text-mist">
+          No episodes yet. They appear here once they are added to the series.
         </p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {orderedVideos.map((video, index) => (
-            <div key={video.id} className="space-y-2">
-              <span className="font-terminal text-xs text-zinc-500">
-                Episode {String(index + 1).padStart(2, "0")}
-              </span>
-              <VideoCard video={video} />
-            </div>
-          ))}
+        <div className="max-w-4xl">
+          <SeriesRoute videos={episodes} showDescriptions />
         </div>
       )}
     </section>

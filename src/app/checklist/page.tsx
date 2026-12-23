@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChecklistClient } from "@/components/ChecklistClient";
+import { PageHeader } from "@/components/PageHeader";
 import { CHECKLIST_ITEMS } from "@/data/checklist";
 
 export const metadata: Metadata = {
@@ -10,17 +11,11 @@ export const metadata: Metadata = {
 
 export default function ChecklistPage() {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <div className="mb-8">
-        <h1 className="font-terminal text-2xl font-bold text-[#A3E635] sm:text-3xl">
-          &gt; Slow API Checklist
-        </h1>
-        <p className="mt-2 text-sm text-zinc-400">
-          Run through these checks before blaming your server or upgrading your
-          database.
-        </p>
-      </div>
-
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <PageHeader
+        title="Slow API checklist"
+        description="Run through these checks before blaming your server or upgrading your database."
+      />
       <ChecklistClient items={CHECKLIST_ITEMS} />
     </section>
   );

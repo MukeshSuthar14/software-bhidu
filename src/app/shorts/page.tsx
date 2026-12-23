@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/PageHeader";
+import { SampleNotice } from "@/components/SampleNotice";
 import { VideoCard } from "@/components/VideoCard";
 import { getAllVideos } from "@/lib/youtube";
 
@@ -12,25 +14,15 @@ export default async function ShortsPage() {
   const shorts = videos.filter((v) => v.isShort);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="mb-8">
-        <h1 className="font-terminal text-2xl font-bold text-[#A3E635] sm:text-3xl">
-          &gt; Shorts &amp; Reels
-        </h1>
-        <p className="mt-2 text-sm text-zinc-400">
-          Bite-sized backend tips in under 60 seconds.
-        </p>
-        {isSample && (
-          <p className="mt-1 text-xs text-zinc-500">
-            Showing sample data (no YOUTUBE_API_KEY configured).
-          </p>
-        )}
-      </div>
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <PageHeader title="Shorts" description="One backend tip at a time, each under 60 seconds.">
+        {isSample && <SampleNotice />}
+      </PageHeader>
 
       {shorts.length === 0 ? (
-        <p className="text-sm text-zinc-400">No shorts found yet.</p>
+        <p className="text-lg text-mist">No shorts yet. New ones appear here as soon as they are uploaded.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
           {shorts.map((video) => (
             <VideoCard key={video.id} video={video} variant="short" />
           ))}

@@ -62,59 +62,61 @@ export function ChecklistClient({ items }: ChecklistClientProps) {
 
   const completedCount = items.filter((item) => checkedIds[item.id]).length;
 
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <div>
-          <p className="font-terminal text-sm text-zinc-200">
-            Progress:{" "}
-            <span className="text-[#A3E635]">
-              {completedCount} / {items.length}
-            </span>
-          </p>
-          <p className="text-xs text-zinc-500">Saved locally in your browser.</p>
-        </div>
-        <button
-          type="button"
-          onClick={resetAll}
-          className="rounded-md border border-zinc-700 px-3 py-1.5 font-terminal text-xs text-zinc-300 transition-colors hover:border-[#A3E635] hover:text-[#A3E635]"
-        >
-          Reset
-        </button>
-      </div>
+  const isComplete = completedCount === items.length;
 
-      <ul className="space-y-3">
+  return (
+    <div className="max-w-4xl">
+      <div className="rounded-md bg-board p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-4">
+          <p role="status" className="text-lg">
+            <span className="led mr-2 text-3xl">
+              {completedCount}/{items.length}
+            </span>
+            {isComplete ? "All checked. Now measure it again." : "checked"}
+          </p>
+          <button
+            type="button"
+            onClick={resetAll}
+            disabled={completedCount === 0}
+            className="btn disabled:pointer-events-none disabled:opacity-40"
+          >
+            Reset
+          </button>
+        </div>
+        <div aria-hidden="true" className="mt-4 flex gap-1.5">
+          {items.map((item, index) => (
+            <span
+              key={item.id}
+              className={`h-3 flex-1 ${index < completedCount ? "bg-led" : "bg-panel"}`}
+            />
+          ))}
+        </div>
+      </div>
+      <p className="mt-3 text-mist">Your progress is saved in this browser.</p>
+
+      <ul className="mt-8 border-t border-rule">
         {items.map((item) => {
           const isChecked = Boolean(checkedIds[item.id]);
           return (
-            <li
-              key={item.id}
-              className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition-colors hover:border-zinc-700"
-            >
-              <label className="flex cursor-pointer items-start gap-3">
+            <li key={item.id} className="border-b border-rule">
+              <label className="flex cursor-pointer items-start gap-4 py-5 hover:bg-panel sm:gap-5 sm:px-3">
                 <input
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => toggleItem(item.id)}
-                  className="mt-1 h-4 w-4 accent-[#A3E635]"
+                  className="checkbox mt-0.5 size-6 shrink-0"
                 />
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`text-sm font-medium ${
-                        isChecked
-                          ? "text-zinc-500 line-through"
-                          : "text-zinc-100"
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                    <span className="rounded bg-zinc-900 px-2 py-0.5 font-terminal text-[11px] text-[#A3E635]">
-                      {item.category}
-                    </span>
-                  </div>
-                  <p className="text-xs text-zinc-500">{item.hint}</p>
-                </div>
+                <span className="flex-1">
+                  <span
+                    className={`block text-xl leading-snug font-semibold ${
+                      isChecked ? "text-mist line-through" : ""
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                  <span className="mt-1 block text-lg text-mist">{item.hint}</span>
+                </span>
+                <span className="hidden text-mist sm:block">{item.category}</span>
               </label>
             </li>
           );

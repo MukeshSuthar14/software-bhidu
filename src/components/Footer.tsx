@@ -1,41 +1,33 @@
 import Link from "next/link";
+import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
 export function Footer() {
-  const instagramUrl =
-    process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/software.bhidu";
-  const youtubeUrl =
-    process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/@software_bhidu";
-
   return (
-    <footer className="border-t border-zinc-800/80 bg-[#0B0B0B] py-8 text-sm text-zinc-400">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+    <footer className="mt-12 border-t border-rule bg-panel">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-terminal font-semibold text-zinc-200">
-            software.bhidu
+          <p className="display text-4xl sm:text-5xl">Next one&apos;s coming, bhidu.</p>
+          <p className="mt-3 text-lg text-mist">
+            Follow along for short, practical backend tips.
           </p>
-          <p className="text-xs text-zinc-500">Backend made simple.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
-          <a
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-[#A3E635]"
-          >
-            Instagram
-          </a>
-          <a
-            href={youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-[#A3E635]"
-          >
-            YouTube
-          </a>
-          <Link href="/checklist" className="transition-colors hover:text-[#A3E635]">
-            Slow API Checklist
-          </Link>
-        </div>
+        <ul className="flex flex-wrap gap-x-7 gap-y-3 text-lg font-semibold">
+          <li>
+            <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+              YouTube
+            </a>
+          </li>
+          <li>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <Link href="/checklist" className="text-link">
+              Slow API checklist
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );
