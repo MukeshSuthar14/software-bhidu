@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# software.bhidu
 
-## Getting Started
+Backend tips in reels and shorts — **Backend made simple**.
 
-First, run the development server:
+## Local Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and fill in your values:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Add your character image at `public/logo.png`.
+4. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> If `YOUTUBE_API_KEY` is missing or the YouTube API fails, the site automatically falls back to sample data.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to Get a YouTube API Key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Go to [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a new project (or select an existing one).
+3. Enable **YouTube Data API v3** under **APIs & Services → Library**.
+4. Go to **APIs & Services → Credentials → Create Credentials → API Key**.
+5. (Recommended) Restrict the key to **YouTube Data API v3**.
+6. Paste the key into `YOUTUBE_API_KEY` in `.env.local`.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub.
+2. Import the project in [Vercel](https://vercel.com).
+3. Add these Environment Variables in **Project Settings → Environment Variables**:
+   - `YOUTUBE_API_KEY` — your YouTube Data API v3 key (server-only)
+   - `YOUTUBE_HANDLE` — `@software_bhidu`
+   - `NEXT_PUBLIC_SITE_URL` — `https://software-bhidu.vercel.app`
+   - `NEXT_PUBLIC_INSTAGRAM_URL` — `https://instagram.com/software.bhidu`
+   - `NEXT_PUBLIC_YOUTUBE_URL` — `https://youtube.com/@software_bhidu`
+4. Deploy.

@@ -1,47 +1,60 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import type { ChecklistItem } from "@/types/video";
 
 const STORAGE_KEY = "bhidu_slow_api_checklist_v1";
+const EMPTY_SNAPSHOT = "{}";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("bhidu-checklist-update", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("bhidu-checklist-update", callback);
+  };
+}
+
+function getSnapshot(): string {
+  try {
+    return localStorage.getItem(STORAGE_KEY) ?? EMPTY_SNAPSHOT;
+  } catch {
+    return EMPTY_SNAPSHOT;
+  }
+}
+
+function getServerSnapshot(): string {
+  return EMPTY_SNAPSHOT;
+}
 
 interface ChecklistClientProps {
   items: ChecklistItem[];
 }
 
 export function ChecklistClient({ items }: ChecklistClientProps) {
-  const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
-  const [hydrated, setHydrated] = useState(false);
+  const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        setCheckedIds(JSON.parse(raw) as Record<string, boolean>);
-      }
-    } catch {
-      // Ignore malformed storage
-    } finally {
-      setHydrated(true);
-    }
-  }, []);
+  let checkedIds: Record<string, boolean> = {};
+  try {
+    checkedIds = JSON.parse(raw) as Record<string, boolean>;
+  } catch {
+    checkedIds = {};
+  }
 
   function toggleItem(id: string) {
-    setCheckedIds((prev) => {
-      const next = { ...prev, [id]: !prev[id] };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore storage quota errors
-      }
-      return next;
-    });
+    const next = { ...checkedIds, [id]: !checkedIds[id] };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event("bhidu-checklist-update"));
+    } catch {
+      // Ignore storage quota errors
+    }
   }
 
   function resetAll() {
-    setCheckedIds({});
     try {
       localStorage.removeItem(STORAGE_KEY);
+      window.dispatchEvent(new Event("bhidu-checklist-update"));
     } catch {
       // Ignore
     }
@@ -56,7 +69,7 @@ export function ChecklistClient({ items }: ChecklistClientProps) {
           <p className="font-terminal text-sm text-zinc-200">
             Progress:{" "}
             <span className="text-[#A3E635]">
-              {hydrated ? completedCount : 0} / {items.length}
+              {completedCount} / {items.length}
             </span>
           </p>
           <p className="text-xs text-zinc-500">Saved locally in your browser.</p>
@@ -72,7 +85,7 @@ export function ChecklistClient({ items }: ChecklistClientProps) {
 
       <ul className="space-y-3">
         {items.map((item) => {
-          const isChecked = hydrated ? Boolean(checkedIds[item.id]) : false;
+          const isChecked = Boolean(checkedIds[item.id]);
           return (
             <li
               key={item.id}
