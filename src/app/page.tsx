@@ -1,69 +1,109 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Hero } from "@/components/Hero";
+import { VideoCard } from "@/components/VideoCard";
+import { SERIES_LIST } from "@/data/series";
+import { getAllVideos } from "@/lib/youtube";
 
-export default function Home() {
+export default async function HomePage() {
+  const { videos, isSample } = await getAllVideos();
+  const latestSix = videos.slice(0, 6);
+
+  const instagramUrl =
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/software.bhidu";
+  const youtubeUrl =
+    process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/@software_bhidu";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div>
+      <Hero />
+
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <h2 className="font-terminal text-xl font-bold text-zinc-100 sm:text-2xl">
+              &gt; Latest Drops
+            </h2>
+            {isSample && (
+              <p className="mt-1 text-xs text-zinc-500">
+                Showing sample data (add YOUTUBE_API_KEY in .env.local for live
+                videos).
+              </p>
+            )}
+          </div>
+          <Link
+            href="/videos"
+            className="font-terminal text-xs text-[#A3E635] hover:underline sm:text-sm"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            All videos &rarr;
+          </Link>
         </div>
-      </main>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {latestSix.map((video) => (
+            <VideoCard key={video.id} video={video} />
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-zinc-800/80 bg-zinc-950/50 py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 className="font-terminal mb-6 text-xl font-bold text-zinc-100 sm:text-2xl">
+            &gt; Series
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {SERIES_LIST.map((series) => (
+              <Link
+                key={series.slug}
+                href={`/series/${series.slug}`}
+                className="video-card rounded-xl border border-zinc-800 bg-[#0B0B0B] p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-terminal text-lg font-bold text-[#A3E635]">
+                    {series.title}
+                  </h3>
+                  <span className="font-terminal text-xs text-zinc-500">
+                    {series.videoIds.length} episodes
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-zinc-400">
+                  {series.description}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-zinc-800/80 py-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <h2 className="font-terminal text-xl font-bold text-zinc-100">
+              &gt; Follow software.bhidu
+            </h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              Daily backend tips in 60 seconds.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-zinc-700 px-4 py-2 font-terminal text-sm text-zinc-200 transition-colors hover:border-[#A3E635] hover:text-[#A3E635]"
+            >
+              Instagram
+            </a>
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-[#A3E635] px-4 py-2 font-terminal text-sm font-bold text-[#0B0B0B] transition-opacity hover:opacity-90"
+            >
+              YouTube
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
