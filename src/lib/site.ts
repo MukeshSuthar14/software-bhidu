@@ -3,3 +3,5 @@ export const INSTAGRAM_URL =
 
 export const YOUTUBE_URL =
   process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://youtube.com/@software_bhidu";
+
+export const LOGO_SRC = "/logo.png";

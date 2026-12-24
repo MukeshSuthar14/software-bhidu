@@ -8,7 +8,7 @@ export default function NotFound() {
         title="Wrong platform, bhidu"
         description="This page doesn't exist. The link may be old or mistyped."
       />
-      <Link href="/" className="btn btn-lime">
+      <Link href="/" className="btn btn-primary">
         Go to the home page
       </Link>
     </section>

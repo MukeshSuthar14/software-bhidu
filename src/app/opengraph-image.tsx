@@ -21,17 +21,20 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "48px 72px 72px",
-          background: "#B6FF00",
-          color: "#0E1012",
+          background: "#0b0f0c",
+          color: "#f5f5f0",
         }}
       >
-        <div style={{ fontSize: 290, letterSpacing: -6, lineHeight: 1 }}>Dekh Bhidu</div>
+        <div style={{ display: "flex", gap: 56, fontSize: 290, letterSpacing: -6, lineHeight: 1 }}>
+          <span>Dekh</span>
+          <span style={{ color: "#f59e0b" }}>Bhidu</span>
+        </div>
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
-            background: "#141923",
-            color: "#F59E0B",
+            background: "#f59e0b",
+            color: "#0b0f0c",
             fontSize: 60,
             padding: "36px 44px",
           }}

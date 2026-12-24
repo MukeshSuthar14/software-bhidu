@@ -12,7 +12,7 @@ Backend tips in reels and shorts — **Backend made simple**.
    ```bash
    cp .env.example .env.local
    ```
-3. Optional: add your character image at `public/logo.png` (transparent, square) and restart. The hero shows it on wide screens once the file exists.
+3. To change the logo, replace `public/logo.png` (header and hero) and `src/app/icon.png` (browser tab) with square, transparent PNGs.
 4. Start the dev server:
    ```bash
    npm run dev

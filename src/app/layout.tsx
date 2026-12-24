@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Anek_Devanagari, Doto } from "next/font/google";
+import { Anek_Devanagari, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const anek = Anek_Devanagari({
@@ -10,9 +11,9 @@ const anek = Anek_Devanagari({
   variable: "--font-anek",
 });
 
-const doto = Doto({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-doto",
+  variable: "--font-jetbrains",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -47,7 +48,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anek.variable} ${doto.variable}`}>
+    <html
+      lang="en"
+      className={`${anek.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>

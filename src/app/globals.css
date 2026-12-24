@@ -1,76 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  /* Core Brand Constants */
-  --bhidu-lime: #B6FF00;        /* Primary brand highlight / CTA */
-  --bhidu-lime-neon: #39FF14;   /* Earlier terminal accent */
-  --bhidu-lime-deep: #65A30D;   /* Accessible lime on light bg */
-  --bhidu-amber: #F59E0B;       /* Mascot hoodie / logo ring / warnings */
-  /* Dark Terminal Theme */
-  --bg-dark: #141923;           /* Navy-slate page bg */
-  --surface-dark: #1D2733;      /* Card / code block bg */
-  --surface-card: #1F2328;      /* Elevated card */
-  --border-dark: #2C3238;       /* Subtle divider */
-  --text-light: #FFFFFF;
-  --text-muted-dark: #AEB5BC;
-  --ink-on-lime: #0E1012;       /* Text inside lime buttons */
-  /* Light Studio / Blueprint Theme */
-  --bg-light-top: #F4F7FC;      /* Blueprint slate */
-  --bg-light-bottom: #E5EDF8;
-  --bg-cream-top: #FBF9F1;      /* Arcade paper cream */
-  --bg-cream-bottom: #F1ECDC;
-  --ink-dark: #0F172A;
-  --ink-muted: #475569;
-  /* Semantic / Topic Accents */
-  --danger-red: #E11D48;        /* Also #FF4D4D / #FF5C5C */
-  --safe-emerald: #10B981;
-  --proto-sky: #4CC9F0;         /* Also #0284C7 / #2563EB */
-  --data-teal: #2EE6C5;         /* Also #0D9488 */
-  --ai-violet: #9B8CFF;         /* Also #7C3AED */
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-night: var(--bg-dark);
-  --color-panel: var(--surface-dark);
-  --color-rule: var(--border-dark);
-  --color-lime: var(--bhidu-amber);
-  --color-chalk: var(--text-light);
-  --color-mist: var(--text-muted-dark);
-  --color-board: var(--ink-on-lime);
-  --color-led: var(--bhidu-lime);
+  --color-page: light-dark(#fcfcfb, #0b0f0c);
+  --color-panel: light-dark(#f1f2f0, #161a17);
+  --color-rule: light-dark(#d3d7d3, #333935);
+  --color-ink: light-dark(#151a17, #f5f5f0);
+  --color-mist: light-dark(#4f5852, #b0b7b2);
+  --color-accent: light-dark(#c2410c, #f59e0b);
+  --color-brand: #f59e0b;
   --font-sans: var(--font-anek), system-ui, sans-serif;
-  --font-led: var(--font-doto), ui-monospace, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 @layer base {
   :root {
-    --focus-ring: var(--color-lime);
+    color-scheme: light dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
     color-scheme: dark;
   }
 
   body {
-    background-color: var(--color-night);
-    color: var(--color-chalk);
+    background-color: var(--color-page);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--focus-ring);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background-color: var(--color-led);
-    color: var(--color-board);
+    background-color: var(--color-brand);
+    color: #0b0f0c;
   }
 }
 
 @layer components {
-  .lime-field {
-    --focus-ring: var(--color-board);
-    background-color: var(--color-lime);
-    color: var(--color-board);
-  }
-
   .display {
     font-stretch: 78%;
     font-weight: 800;
@@ -79,15 +52,9 @@
     text-wrap: balance;
   }
 
-  .led {
-    color: var(--color-led);
-    font-family: var(--font-led);
-    font-weight: 900;
-  }
-
   .btn {
     align-items: center;
-    border: 2px solid currentColor;
+    border: 2px solid var(--color-mist);
     border-radius: 4px;
     display: inline-flex;
     font-weight: 700;
@@ -97,32 +64,32 @@
   }
 
   .btn:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
-  .btn-lime {
-    background-color: var(--color-lime);
-    border-color: var(--color-lime);
-    color: var(--color-board);
+  .btn-primary {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #0b0f0c;
   }
 
-  .btn-ink {
-    background-color: var(--color-board);
-    border-color: var(--color-board);
-    color: var(--color-lime);
+  .btn-primary:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-page);
   }
 
   .checkbox {
     appearance: none;
-    border: 3px solid var(--color-lime);
+    border: 3px solid var(--color-accent);
     border-radius: 4px;
     cursor: pointer;
   }
 
   .checkbox:checked {
-    background: var(--color-lime)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230E1012' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
+    background: var(--color-brand)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230b0f0c' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 
@@ -133,22 +100,7 @@
   }
 
   .text-link:hover {
+    color: var(--color-accent);
     text-decoration-thickness: 4px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .board-row {
-    animation: board-write 600ms steps(24) both;
-    animation-delay: calc(var(--row) * 140ms + 150ms);
-  }
-
-  @keyframes board-write {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
   }
 }
