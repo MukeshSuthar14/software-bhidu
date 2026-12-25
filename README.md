@@ -38,6 +38,7 @@ Backend tips in reels and shorts — **Backend made simple**.
    - `YOUTUBE_API_KEY` — your YouTube Data API v3 key (server-only)
    - `YOUTUBE_HANDLE` — `@software_bhidu`
    - `NEXT_PUBLIC_SITE_URL` — `https://software-bhidu.vercel.app`
+   - `GOOGLE_SITE_VERIFICATION` — the `content` value of the Search Console HTML tag
    - `NEXT_PUBLIC_INSTAGRAM_URL` — `https://instagram.com/software.bhidu`
    - `NEXT_PUBLIC_YOUTUBE_URL` — `https://youtube.com/@software_bhidu`
 4. Deploy.

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anek_Devanagari, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -16,29 +17,23 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "software.bhidu — Backend & System Design, bina boring theory",
     template: "%s | software.bhidu",
   },
   description:
     "Desi backend engineering, system design, protocols, and AI engineering explained in Hinglish reels and shorts — bina boring theory.",
+  alternates: { canonical: "./" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   openGraph: {
-    title: "software.bhidu — Backend & System Design, bina boring theory",
-    description:
-      "Desi backend engineering, system design, protocols, and AI engineering explained in Hinglish reels and shorts — bina boring theory.",
-    url: siteUrl,
-    siteName: "software.bhidu",
+    url: "./",
+    siteName: SITE_NAME,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "software.bhidu — Backend & System Design, bina boring theory",
-    description:
-      "Desi backend engineering, system design, and protocols in Hinglish reels and shorts.",
   },
 };
 

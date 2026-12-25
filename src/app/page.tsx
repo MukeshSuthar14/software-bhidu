@@ -2,13 +2,32 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { LatestUploads } from "@/components/LatestUploads";
 import { SlowApiPath } from "@/components/SlowApiPath";
+import { INSTAGRAM_URL, LOGO_SRC, SITE_NAME, SITE_URL, YOUTUBE_URL } from "@/lib/site";
 import { getAllVideos } from "@/lib/youtube";
+
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+    {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}${LOGO_SRC}`,
+      sameAs: [YOUTUBE_URL, INSTAGRAM_URL],
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 export default async function HomePage() {
   const { videos, isSample } = await getAllVideos();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }}
+      />
       <Hero />
       <div className="mx-auto max-w-6xl space-y-20 px-4 pb-12 sm:space-y-28 sm:px-6">
         <LatestUploads videos={videos} isSample={isSample} />

@@ -3,11 +3,15 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { SampleNotice } from "@/components/SampleNotice";
 import { SeriesRoute } from "@/components/SeriesRoute";
-import { getSeriesBySlug, getSeriesVideos } from "@/data/series";
+import { getSeriesBySlug, getSeriesVideos, SERIES_LIST } from "@/data/series";
 import { getAllVideos } from "@/lib/youtube";
 
 interface SeriesPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return SERIES_LIST.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
