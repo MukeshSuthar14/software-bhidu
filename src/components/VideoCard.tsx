@@ -19,7 +19,7 @@ export function VideoCard({ video, variant = "default" }: VideoCardProps) {
       className="group block"
     >
       <div
-        className={`relative overflow-hidden rounded-md bg-board outline-lime group-hover:outline-3 ${
+        className={`on-board relative overflow-hidden rounded-lg bg-board outline-accent group-hover:outline-3 ${
           isShort ? "aspect-[9/16]" : "aspect-video"
         }`}
       >
@@ -34,8 +34,16 @@ export function VideoCard({ video, variant = "default" }: VideoCardProps) {
                   ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               }
-              className="object-cover"
+              className="object-cover duration-300 motion-safe:transition-transform motion-safe:group-hover:scale-105"
             />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 m-auto grid size-14 place-items-center rounded-full bg-lime text-board opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 size-7">
+                <path d="M6 4v16l14-8z" />
+              </svg>
+            </span>
             {duration && (
               <span className="led absolute right-2 bottom-2 rounded-sm bg-board px-2 text-lg">
                 {duration}

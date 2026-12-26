@@ -25,7 +25,7 @@ export default async function HomePage() {
               <h2 className="display text-4xl sm:text-6xl">
                 Fast: one tip, under a minute
               </h2>
-              <Link href="/shorts" className="text-link mt-6 inline-block text-lg font-semibold text-lime">
+              <Link href="/shorts" className="text-link mt-6 inline-block text-lg font-semibold text-accent">
                 See all shorts
               </Link>
             </div>
@@ -41,7 +41,7 @@ export default async function HomePage() {
           <section>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <h2 className="display text-4xl sm:text-6xl">Slow: the full breakdown</h2>
-              <Link href="/videos" className="text-link text-lg font-semibold text-lime">
+              <Link href="/videos" className="text-link text-lg font-semibold text-accent">
                 See all videos
               </Link>
             </div>

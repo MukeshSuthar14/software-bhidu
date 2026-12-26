@@ -3,7 +3,7 @@ import type { VideoItem } from "@/types/video";
 
 export function IndicatorBoard({ videos }: { videos: VideoItem[] }) {
   return (
-    <div className="rounded-md border-4 border-board bg-board text-chalk shadow-[0_0_0_2px_var(--color-rule)] [--focus-ring:var(--color-led)]">
+    <div className="on-board rounded-lg border-4 border-board bg-board text-chalk shadow-[0_0_0_2px_var(--color-rule)] [--focus-ring:var(--color-led)]">
       <div className="flex justify-between border-b border-rule px-4 py-2.5 text-mist sm:px-6">
         <h2 className="font-semibold">Latest uploads</h2>
         <span aria-hidden="true">Runs for</span>

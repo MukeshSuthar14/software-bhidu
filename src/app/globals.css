@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"] *));
+
 :root {
   /* Core Brand Constants */
   --bhidu-lime: #B6FF00;        /* Primary brand highlight / CTA */
@@ -27,6 +29,27 @@
   --proto-sky: #4CC9F0;         /* Also #0284C7 / #2563EB */
   --data-teal: #2EE6C5;         /* Also #0D9488 */
   --ai-violet: #9B8CFF;         /* Also #7C3AED */
+  /* Brand colors used as text; the light theme needs darker ones */
+  --accent-ink: var(--bhidu-amber);
+  --led-ink: var(--bhidu-lime);
+}
+
+[data-theme="light"] {
+  --bg-dark: var(--bg-cream-top);
+  --surface-dark: #FFFFFF;
+  --border-dark: #DDD5BF;
+  --text-light: var(--ink-dark);
+  --text-muted-dark: var(--ink-muted);
+  --accent-ink: #A84A06;
+  --led-ink: #2B4A05;
+}
+
+/* Black LED surfaces look the same in both themes */
+.on-board {
+  --border-dark: #2C3238;
+  --text-light: #FFFFFF;
+  --text-muted-dark: #AEB5BC;
+  --led-ink: var(--bhidu-lime);
 }
 
 @theme inline {
@@ -34,6 +57,7 @@
   --color-panel: var(--surface-dark);
   --color-rule: var(--border-dark);
   --color-lime: var(--bhidu-amber);
+  --color-accent: var(--accent-ink);
   --color-chalk: var(--text-light);
   --color-mist: var(--text-muted-dark);
   --color-board: var(--ink-on-lime);
@@ -44,8 +68,12 @@
 
 @layer base {
   :root {
-    --focus-ring: var(--color-lime);
+    --focus-ring: var(--color-accent);
     color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
   }
 
   body {
@@ -80,7 +108,7 @@
   }
 
   .led {
-    color: var(--color-led);
+    color: var(--led-ink);
     font-family: var(--font-led);
     font-weight: 900;
   }
@@ -88,7 +116,7 @@
   .btn {
     align-items: center;
     border: 2px solid currentColor;
-    border-radius: 4px;
+    border-radius: 8px;
     display: inline-flex;
     font-weight: 700;
     min-height: 48px;
@@ -134,6 +162,46 @@
 
   .text-link:hover {
     text-decoration-thickness: 4px;
+  }
+}
+
+/* PageScrollbar floats over the page, so no track color can clash with it.
+   Touch, no-JS, and high-contrast users keep the browser's own scrollbar. */
+.page-scrollbar {
+  display: none;
+}
+
+@media screen and (scripting: enabled) and (pointer: fine) and (forced-colors: none) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-scrollbar {
+    display: block;
+    inset: 0 0 0 auto;
+    position: fixed;
+    touch-action: none;
+    width: 16px;
+    z-index: 50;
+  }
+
+  /* One solid color that stands out on amber, cream and navy alike */
+  .page-scrollbar-thumb::before {
+    background-color: #A84A06;
+    border-radius: 999px;
+    content: "";
+    inset: 5px 5px 5px auto;
+    position: absolute;
+    width: 6px;
+  }
+
+  .page-scrollbar:hover .page-scrollbar-thumb::before,
+  .page-scrollbar:active .page-scrollbar-thumb::before {
+    width: 9px;
   }
 }
 

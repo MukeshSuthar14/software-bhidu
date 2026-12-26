@@ -10,6 +10,8 @@ const anek = await readFile(
   join(process.cwd(), "src/assets/AnekLatin-CondensedExtraBold.ttf")
 );
 
+const logo = await readFile(join(process.cwd(), "src/assets/logo.png"), "base64");
+
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -25,7 +27,16 @@ export default function OpenGraphImage() {
           color: "#0E1012",
         }}
       >
-        <div style={{ fontSize: 290, letterSpacing: -6, lineHeight: 1 }}>Dekh Bhidu</div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ fontSize: 200, letterSpacing: -4, lineHeight: 1 }}>Dekh Bhidu</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`data:image/png;base64,${logo}`}
+            alt=""
+            width={290}
+            height={320}
+          />
+        </div>
         <div
           style={{
             display: "flex",
