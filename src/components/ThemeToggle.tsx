@@ -1,12 +1,11 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-
-const STORAGE_KEY = "theme";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 function preferredTheme() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
     // Storage can be blocked; fall back to the system setting.
@@ -25,7 +24,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
       // The theme still changes for this visit.
     }

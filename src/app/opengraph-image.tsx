@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "48px 72px 72px",
-          background: "#B6FF00",
+          background: "#F59E0B",
           color: "#0E1012",
         }}
       >
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            background: "#141923",
+            background: "#0E1012",
             color: "#F59E0B",
             fontSize: 60,
             padding: "36px 44px",

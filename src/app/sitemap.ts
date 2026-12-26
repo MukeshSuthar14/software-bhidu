@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
+import { SERIES_LIST } from "@/data/series";
+import { SITE_URL } from "@/lib/site";
+
+const STATIC_ROUTES = ["", "/videos", "/shorts", "/checklist", "/about"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const seriesRoutes = SERIES_LIST.map((series) => `/series/${series.slug}`);
 
-  return ["", "/videos", "/shorts", "/about"].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+  return [...STATIC_ROUTES, ...seriesRoutes].map((route) => ({
+    url: `${SITE_URL}${route}`,
   }));
 }

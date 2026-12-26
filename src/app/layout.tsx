@@ -3,6 +3,8 @@ import { Anek_Devanagari, Doto } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PageScrollbar } from "@/components/PageScrollbar";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const anek = Anek_Devanagari({
@@ -16,38 +18,29 @@ const doto = Doto({
   variable: "--font-doto",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "software.bhidu — Backend & System Design, bina boring theory",
     template: "%s | software.bhidu",
   },
   description:
     "Desi backend engineering, system design, protocols, and AI engineering explained in Hinglish reels and shorts — bina boring theory.",
+  alternates: { canonical: "./" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   openGraph: {
-    title: "software.bhidu — Backend & System Design, bina boring theory",
-    description:
-      "Desi backend engineering, system design, protocols, and AI engineering explained in Hinglish reels and shorts — bina boring theory.",
-    url: siteUrl,
-    siteName: "software.bhidu",
+    url: "./",
+    siteName: SITE_NAME,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "software.bhidu — Backend & System Design, bina boring theory",
-    description:
-      "Desi backend engineering, system design, and protocols in Hinglish reels and shorts.",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#F59E0B",
 };
-
-// Runs before first paint so the page never flashes the wrong theme.
-const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({
   children,
@@ -62,7 +55,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <Navbar />

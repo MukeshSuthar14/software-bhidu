@@ -4,11 +4,10 @@ import type { VideoItem } from "@/types/video";
 
 interface VideoCardProps {
   video: VideoItem;
-  variant?: "default" | "short";
 }
 
-export function VideoCard({ video, variant = "default" }: VideoCardProps) {
-  const isShort = variant === "short";
+export function VideoCard({ video }: VideoCardProps) {
+  const { isShort } = video;
   const duration = formatDuration(video.duration);
 
   return (

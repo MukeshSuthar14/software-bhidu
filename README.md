@@ -12,7 +12,8 @@ Backend tips in reels and shorts — **Backend made simple**.
    ```bash
    cp .env.example .env.local
    ```
-3. Start the dev server:
+3. To change the logo, replace `src/assets/logo.png` (hero, About page, share image), `src/assets/logo-avatar.png` (header), `public/logo.png` (search engines), and `src/app/icon.png` and `src/app/apple-icon.png` (browser tab and home screen).
+4. Start the dev server:
    ```bash
    npm run dev
    ```
@@ -37,6 +38,7 @@ Backend tips in reels and shorts — **Backend made simple**.
    - `YOUTUBE_API_KEY` — your YouTube Data API v3 key (server-only)
    - `YOUTUBE_HANDLE` — `@software_bhidu`
    - `NEXT_PUBLIC_SITE_URL` — `https://software-bhidu.vercel.app`
+   - `GOOGLE_SITE_VERIFICATION` — the `content` value of the Search Console HTML tag
    - `NEXT_PUBLIC_INSTAGRAM_URL` — `https://instagram.com/software.bhidu`
    - `NEXT_PUBLIC_YOUTUBE_URL` — `https://youtube.com/@software_bhidu`
 4. Deploy.

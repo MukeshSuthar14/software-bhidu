@@ -94,6 +94,7 @@
 
 @layer components {
   .lime-field {
+    --accent-ink: #7A2E02;
     --focus-ring: var(--color-board);
     background-color: var(--color-lime);
     color: var(--color-board);
@@ -143,7 +144,7 @@
 
   .checkbox {
     appearance: none;
-    border: 3px solid var(--color-lime);
+    border: 3px solid var(--color-accent);
     border-radius: 4px;
     cursor: pointer;
   }

@@ -24,7 +24,7 @@ export default async function ShortsPage() {
       ) : (
         <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
           {shorts.map((video) => (
-            <VideoCard key={video.id} video={video} variant="short" />
+            <VideoCard key={video.id} video={video} />
           ))}
         </div>
       )}
