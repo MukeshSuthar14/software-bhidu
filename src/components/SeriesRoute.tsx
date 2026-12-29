@@ -12,11 +12,11 @@ export function SeriesRoute({ videos, showDescriptions = false }: SeriesRoutePro
       {videos.map((video, index) => (
         <li
           key={video.id}
-          className="relative pb-8 pl-12 before:absolute before:top-4 before:bottom-[-1rem] before:left-[11px] before:w-1.5 before:bg-accent last:pb-0 last:before:hidden"
+          className="pull-up relative pb-8 pl-12 before:absolute before:top-4 before:bottom-[-1rem] before:left-[11px] before:w-1.5 before:bg-chalk last:pb-0 last:before:hidden"
         >
           <span
             aria-hidden="true"
-            className="absolute top-0.5 left-0 size-7 rounded-full border-[6px] border-accent bg-night"
+            className="absolute top-0.5 left-0 size-7 rounded-full border-[6px] border-chalk bg-panel"
           />
           <a
             href={video.url}

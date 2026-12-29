@@ -65,8 +65,8 @@ export function ChecklistClient({ items }: ChecklistClientProps) {
   const isComplete = completedCount === items.length;
 
   return (
-    <div className="max-w-4xl">
-      <div className="rounded-lg border border-rule bg-panel p-5 sm:p-6">
+    <div>
+      <div className="rounded-3xl border border-rule bg-page p-5 sm:p-6">
         <div className="flex items-center justify-between gap-4">
           <p role="status" className="text-lg">
             <span className="mr-2 text-3xl font-extrabold text-accent tabular-nums">
@@ -87,7 +87,7 @@ export function ChecklistClient({ items }: ChecklistClientProps) {
           {items.map((item, index) => (
             <span
               key={item.id}
-              className={`h-3 flex-1 ${index < completedCount ? "bg-accent" : "bg-rule"}`}
+              className={`h-3 flex-1 rounded-full transition-colors duration-300 ${index < completedCount ? "bg-accent" : "bg-rule"}`}
             />
           ))}
         </div>
@@ -99,7 +99,7 @@ export function ChecklistClient({ items }: ChecklistClientProps) {
           const isChecked = Boolean(checkedIds[item.id]);
           return (
             <li key={item.id} className="border-b border-rule">
-              <label className="flex cursor-pointer items-start gap-4 py-5 hover:bg-panel sm:gap-5 sm:px-3">
+              <label className="flex cursor-pointer items-start gap-4 py-5 sm:gap-5 sm:px-3">
                 <input
                   type="checkbox"
                   checked={isChecked}

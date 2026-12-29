@@ -1,84 +1,79 @@
 @import "tailwindcss";
 
-@custom-variant light (&:where([data-theme="light"] *));
+/* The sky lives on <html> as data attributes, written by applySky() in lib/sky.ts:
+   data-phase, data-season, data-weather, data-theme (dark at night) and data-motion. */
 
 :root {
-  /* Core Brand Constants */
-  --bhidu-lime: #B6FF00;        /* Primary brand highlight / CTA */
-  --bhidu-lime-neon: #39FF14;   /* Earlier terminal accent */
-  --bhidu-lime-deep: #65A30D;   /* Accessible lime on light bg */
-  --bhidu-amber: #F59E0B;       /* Mascot hoodie / logo ring / warnings */
-  /* Dark Terminal Theme */
-  --bg-dark: #141923;           /* Navy-slate page bg */
-  --surface-dark: #1D2733;      /* Card / code block bg */
-  --surface-card: #1F2328;      /* Elevated card */
-  --border-dark: #2C3238;       /* Subtle divider */
-  --text-light: #FFFFFF;
-  --text-muted-dark: #AEB5BC;
-  --ink-on-lime: #0E1012;       /* Text inside lime buttons */
-  /* Light Studio / Blueprint Theme */
-  --bg-light-top: #F4F7FC;      /* Blueprint slate */
-  --bg-light-bottom: #E5EDF8;
-  --bg-cream-top: #FBF9F1;      /* Arcade paper cream */
-  --bg-cream-bottom: #F1ECDC;
-  --ink-dark: #0F172A;
-  --ink-muted: #475569;
-  /* Semantic / Topic Accents */
-  --danger-red: #E11D48;        /* Also #FF4D4D / #FF5C5C */
-  --safe-emerald: #10B981;
-  --proto-sky: #4CC9F0;         /* Also #0284C7 / #2563EB */
-  --data-teal: #2EE6C5;         /* Also #0D9488 */
-  --ai-violet: #9B8CFF;         /* Also #7C3AED */
-  /* Brand colors used as text; the light theme needs darker ones */
-  --accent-ink: var(--bhidu-amber);
-  --led-ink: var(--bhidu-lime);
+  --ink: #17131F;
+  --pink: #FF2E63;
+  --taxi: #FFB400;
+  --sky: #6FC0EA;
+
+  --bg-page: #FFFFFF;
+  --surface: #FFFFFF;
+  --border: #D9D5E2;
+  --text: var(--ink);
+  --text-muted: #5B5468;
+  --brand: var(--pink);
+  --accent-ink: #C2123F;        /* Pink as text needs a darker shade on white */
+  --led-ink: #C2123F;
+  --band-sky: var(--sky);       /* Blue band behind the series */
+  --shadow: 0 14px 40px rgb(23 19 31 / 0.22);
 }
 
-[data-theme="light"] {
-  --bg-dark: var(--bg-cream-top);
-  --surface-dark: #FFFFFF;
-  --border-dark: #DDD5BF;
-  --text-light: var(--ink-dark);
-  --text-muted-dark: var(--ink-muted);
-  --accent-ink: #A84A06;
-  --led-ink: #2B4A05;
+[data-theme="dark"] {
+  --bg-page: #151122;
+  --surface: #221C36;
+  --border: #423A5C;
+  --text: #F6F3FC;
+  --text-muted: #BBB2D2;
+  --accent-ink: #FF86A3;
+  --led-ink: #FF86A3;
+  --band-sky: #23395C;
+  --shadow: 0 14px 40px rgb(0 0 0 / 0.5);
 }
 
-/* Black LED surfaces look the same in both themes */
+/* Docs games stay dark all day */
 .on-board {
-  --border-dark: #2C3238;
-  --text-light: #FFFFFF;
-  --text-muted-dark: #AEB5BC;
-  --led-ink: var(--bhidu-lime);
+  --border: #453D58;
+  --text: #FFFFFF;
+  --text-muted: #C3BBD3;
+  --brand: var(--taxi);
+  --accent-ink: var(--taxi);
+  --led-ink: #7BE495;
 }
 
 @theme inline {
-  --color-night: var(--bg-dark);
-  --color-panel: var(--surface-dark);
-  --color-rule: var(--border-dark);
-  --color-lime: var(--bhidu-amber);
+  --color-page: var(--bg-page);
+  --color-panel: var(--surface);
+  --color-rule: var(--border);
+  --color-brand: var(--brand);
   --color-accent: var(--accent-ink);
-  --color-chalk: var(--text-light);
-  --color-mist: var(--text-muted-dark);
-  --color-board: var(--ink-on-lime);
-  --color-led: var(--bhidu-lime);
-  --font-sans: var(--font-anek), system-ui, sans-serif;
-  --font-led: var(--font-doto), ui-monospace, monospace;
+  --color-chalk: var(--text);
+  --color-mist: var(--text-muted);
+  --color-board: #17131F;
+  --color-led: #7BE495;
+  --color-alert: #FF6B85;       /* Problems, on dark boards only */
+  --color-band-sky: var(--band-sky);
+  --shadow-ride: var(--shadow);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 }
 
 @layer base {
   :root {
     --focus-ring: var(--color-accent);
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+  }
+
+  :root[data-theme="dark"] {
     color-scheme: dark;
   }
 
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-
   body {
-    background-color: var(--color-night);
+    background-color: var(--color-page);
     color: var(--color-chalk);
+    transition: background-color 900ms, color 900ms;
   }
 
   :focus-visible {
@@ -87,41 +82,34 @@
   }
 
   ::selection {
-    background-color: var(--color-led);
-    color: var(--color-board);
+    background-color: var(--taxi);
+    color: var(--ink);
   }
 }
 
 @layer components {
-  .lime-field {
-    --accent-ink: #7A2E02;
-    --focus-ring: var(--color-board);
-    background-color: var(--color-lime);
-    color: var(--color-board);
-  }
-
   .display {
-    font-stretch: 78%;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
+  /* Big readouts inside the docs games */
   .led {
     color: var(--led-ink);
-    font-family: var(--font-led);
-    font-weight: 900;
+    font-weight: 800;
   }
 
   .btn {
     align-items: center;
     border: 2px solid currentColor;
-    border-radius: 8px;
+    border-radius: 14px;
     display: inline-flex;
     font-weight: 700;
+    justify-content: center;
     min-height: 48px;
-    padding: 0.5rem 1.25rem 0.25rem;
+    padding: 0.5rem 1.25rem;
     text-underline-offset: 4px;
   }
 
@@ -130,28 +118,22 @@
     text-decoration-thickness: 2px;
   }
 
-  .btn-lime {
-    background-color: var(--color-lime);
-    border-color: var(--color-lime);
+  .btn-brand {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
     color: var(--color-board);
-  }
-
-  .btn-ink {
-    background-color: var(--color-board);
-    border-color: var(--color-board);
-    color: var(--color-lime);
   }
 
   .checkbox {
     appearance: none;
     border: 3px solid var(--color-accent);
-    border-radius: 4px;
+    border-radius: 7px;
     cursor: pointer;
   }
 
   .checkbox:checked {
-    background: var(--color-lime)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230E1012' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
+    background: var(--color-brand)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2317131F' stroke-width='3.5'%3E%3Cpath d='m3 9 4.5 4.5L15 5'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 
@@ -164,7 +146,193 @@
   .text-link:hover {
     text-decoration-thickness: 4px;
   }
+
+  .sky-panel {
+    inset: 4.5rem 1rem auto auto;
+    max-height: calc(100dvh - 5.5rem);
+    position: fixed;
+  }
 }
+
+/* ---------- City map: the season picks the colors, the time of day tints them ---------- */
+
+:root {
+  --land: #DCD8EE;
+  --park: #8FCF8A;
+  --tree: #5DAE62;
+  --water: #6FC0EA;
+  --road: #FFFFFF;
+  --tint: #FFFFFF;
+  --tint-amount: 0%;
+  --route: var(--ink);
+  --route-flow: var(--taxi);
+  --window-sky: #6FC0EA;
+  --window-low: #BFE6F8;
+  --sun: #FFC93C;
+  --cloud: #FFFFFF;
+  --lights: 0;
+}
+
+[data-season="winter"]  { --land: #DAE0F0; --park: #A9CDB4; --tree: #6E9F86; --water: #86BEDD; }
+[data-season="spring"]  { --land: #E6DAEC; --park: #9BD88C; --tree: #FF9DBB; }
+[data-season="summer"]  { --land: #F1E3CC; --park: #C9C46F; --tree: #7FA04A; --water: #58BFE0; }
+[data-season="monsoon"] { --land: #C9CFE0; --park: #5DB865; --tree: #2F8A4A; --water: #4E9DC4; --road: #EEF1F6; }
+[data-season="autumn"]  { --land: #EBDDD6; --park: #DDB566; --tree: #C9652B; }
+
+[data-weather="snow"] { --land: #BFCDE8; --park: #E4EDF8; --tree: #6E9F8C; --water: #86B9DA; }
+
+[data-phase="dawn"]  { --tint: #FFB07A; --tint-amount: 26%; --window-sky: #F79A7E; --window-low: #FFE0A8; --sun: #FFE07A; }
+[data-phase="dusk"]  { --tint: #FF6F4E; --tint-amount: 32%; --window-sky: #6D4A9C; --window-low: #FF9159; --sun: #FFD25E; --lights: 1; }
+[data-phase="night"] {
+  --tint: #17122E;
+  --tint-amount: 76%;
+  --window-sky: #0F0C24;
+  --window-low: #37306A;
+  --sun: #FFF3CF;
+  --cloud: #6B6396;
+  --lights: 1;
+  --route: var(--pink);
+  --route-flow: #FFFFFF;
+}
+
+[data-phase="dusk"]:is([data-weather="rain"], [data-weather="storm"]) { --tint: #4B3F7E; --tint-amount: 36%; }
+
+/* Heavy weather hides the sun, and drivers switch their lights on */
+:is([data-weather="rain"], [data-weather="storm"], [data-weather="fog"]) { --lights: 1; }
+:is([data-weather="rain"], [data-weather="storm"]):not([data-phase="night"]) {
+  --cloud: #9AA3B8;
+  --window-sky: #6F7F9C;
+  --window-low: #B4C0D2;
+}
+:is([data-weather="fog"], [data-weather="snow"]):not([data-phase="night"]) { --window-sky: #A9BBCB; --window-low: #E3EAF0; }
+[data-weather="dust"]:not([data-phase="night"]) { --window-sky: #C98F4E; --window-low: #EBC98F; }
+[data-weather="heat"]:not([data-phase="night"]) { --window-sky: #F7A13D; --window-low: #FFE29A; }
+
+/* One map sits behind every page. Only Home shows the booked route and its car. */
+.city-backdrop {
+  background-color: color-mix(in oklab, var(--tint) var(--tint-amount), var(--land));
+  height: calc(100lvh - 4rem);
+  inset: 4rem 0 auto;
+  position: fixed;
+  z-index: -1;
+}
+
+.city-backdrop:not([data-home]) :is(.map-booked, .home-car) { display: none; }
+
+.city-map { container-type: size; }
+.city-map path { transition: fill 900ms, stroke 900ms, opacity 900ms; }
+.map-fixed path { vector-effect: non-scaling-stroke; }
+
+.map-land  { fill: color-mix(in oklab, var(--tint) var(--tint-amount), var(--land)); }
+.map-park  { fill: color-mix(in oklab, var(--tint) var(--tint-amount), var(--park)); }
+.map-water { fill: color-mix(in oklab, var(--tint) var(--tint-amount), var(--water)); }
+.map-road  { stroke: color-mix(in oklab, var(--tint) calc(var(--tint-amount) * 0.86), var(--road)); }
+.map-waves { opacity: 0.5; stroke: #FFFFFF; stroke-dasharray: 26 34; stroke-linecap: round; stroke-width: 3; }
+.map-trees { stroke: color-mix(in oklab, var(--tint) calc(var(--tint-amount) * 0.8), var(--tree)); stroke-linecap: round; stroke-width: 17; }
+.map-windows { opacity: var(--lights); stroke: #FFD36B; stroke-linecap: square; stroke-width: 6; }
+.map-lamps { opacity: var(--lights); stroke: #FFF0C2; stroke-linecap: round; stroke-width: 5; }
+.map-glow  { opacity: calc(var(--lights) * 0.2); stroke: #FFC04D; stroke-linecap: round; stroke-width: 42; }
+.map-route { stroke: var(--route); }
+.map-route-flow { stroke: var(--route-flow); stroke-dasharray: 12 14; }
+.headlight { fill: #FFE9A3; opacity: calc(var(--lights) * 0.55); }
+
+/* Children are placed by their center point */
+.map-pin { position: absolute; transform: translate(-50%, -50%); }
+/* Centered by margin (half of its 64 by 44px): the CSS build merges `transform` into
+   `translate`, which would then add to the ride instead of being replaced by it. */
+.home-car { left: 0; margin: -22px 0 0 -32px; position: absolute; top: 0; translate: 50cqw 50cqh; }
+
+/* Traffic keeps left, like it should */
+.traffic {
+  left: 0;
+  line-height: 0;
+  position: absolute;
+  top: 0;
+}
+.traffic-row         { translate: calc(25cqw - 50%) calc(var(--at) * 1cqh - 50% - 5px); }
+.traffic-row-back    { translate: calc(75cqw - 50%) calc(var(--at) * 1cqh - 50% + 5px); rotate: 180deg; }
+.traffic-column      { translate: calc(var(--at) * 1cqw - 50% + 5px) calc(30cqh - 50%); rotate: 90deg; }
+.traffic-column-back { translate: calc(var(--at) * 1cqw - 50% - 5px) calc(70cqh - 50%); rotate: -90deg; }
+
+/* ---------- Weather layers ---------- */
+
+.weather-shade { inset: 0; opacity: 0; position: absolute; transition: opacity 900ms; }
+[data-weather="rain"] .weather-shade { background: #24344F; opacity: 0.2; }
+[data-weather="storm"] .weather-shade { background: #10182B; opacity: 0.4; }
+[data-weather="dust"] .weather-shade { background: #C98A3E; opacity: 0.34; }
+[data-weather="heat"] .weather-shade { background: radial-gradient(circle at 72% 8%, #FFF2B0, #FF9A2E 45%, transparent 85%); opacity: 0.42; }
+[data-weather="fog"] .weather-shade { background: color-mix(in oklab, var(--cloud) 70%, #C9D3DC); opacity: 0.3; }
+
+.cloud {
+  fill: var(--cloud);
+  filter: drop-shadow(10px 34px 5px rgb(23 19 31 / 0.16));
+  left: 0;
+  opacity: 0;
+  overflow: visible;
+  position: absolute;
+  transition: opacity 900ms, fill 900ms;
+}
+.cloud-a { top: 6%; translate: 58cqw; width: 170px; }
+.cloud-b { top: 40%; translate: 34cqw; width: 230px; }
+.cloud-c { top: 66%; translate: 84cqw; width: 150px; }
+:is([data-weather="clear"], [data-weather="petals"], [data-weather="leaves"]) .cloud-a { opacity: 0.85; }
+:is([data-weather="cloudy"], [data-weather="rain"], [data-weather="storm"], [data-weather="snow"]) .cloud { opacity: 0.92; }
+
+.fog-bank {
+  background: radial-gradient(closest-side, var(--cloud), transparent);
+  height: 70%;
+  left: -40%;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 900ms;
+  width: 180%;
+}
+.fog-a { top: -5%; }
+.fog-b { top: 40%; }
+[data-weather="fog"] .fog-bank { opacity: 0.8; }
+[data-weather="fog"][data-phase="night"] .fog-bank { opacity: 0.5; }
+
+.lightning { background: #E8EEFF; inset: 0; opacity: 0; position: absolute; }
+
+/* ---------- Bhidu's window ---------- */
+
+.window {
+  background: linear-gradient(var(--window-sky), var(--window-low));
+  container-type: inline-size;
+}
+/* Clouds sit high here, clear of Bhidu's face */
+.window .cloud { filter: none; }
+.window .cloud-a { top: 3%; width: 84px; }
+.window .cloud-b { top: 14%; translate: -6cqw; width: 96px; }
+.window .cloud-c { top: 34%; width: 72px; }
+
+/* --arc runs 0 to 1 from sunrise to sunset, then again for the moon */
+.sun-or-moon {
+  --lift: calc(1 - (var(--arc, 0.5) * 2 - 1) * (var(--arc, 0.5) * 2 - 1));
+  background: var(--sun);
+  border-radius: 50%;
+  box-shadow: 0 0 34px 8px color-mix(in srgb, var(--sun) 60%, transparent);
+  height: 54px;
+  left: calc(var(--arc, 0.5) * (100% - 54px));
+  position: absolute;
+  top: calc(46% - var(--lift) * 44%);
+  transition: opacity 900ms, background-color 900ms;
+  width: 54px;
+}
+[data-phase="night"] .sun-or-moon {
+  background: transparent;
+  box-shadow: inset -13px -7px 0 0 var(--sun);
+}
+:is([data-weather="rain"], [data-weather="storm"], [data-weather="dust"]) .sun-or-moon { opacity: 0; }
+:is([data-weather="fog"], [data-weather="snow"], [data-weather="cloudy"]) .sun-or-moon { opacity: 0.55; }
+
+.stars { opacity: 0; transition: opacity 900ms; }
+.stars path { stroke: #FFFFFF; stroke-linecap: round; stroke-width: 3; vector-effect: non-scaling-stroke; }
+[data-phase="night"]:is([data-weather="clear"], [data-weather="leaves"], [data-weather="petals"], [data-weather="heat"]) .stars { opacity: 1; }
+
+.wear { display: none; }
+[data-season="winter"] .wear-winter { display: inline; }
+:is([data-weather="rain"], [data-weather="storm"]) .wear-rain { display: inline; }
 
 /* PageScrollbar floats over the page, so no track color can clash with it.
    Touch, no-JS, and high-contrast users keep the browser's own scrollbar. */
@@ -190,9 +358,9 @@
     z-index: 50;
   }
 
-  /* One solid color that stands out on amber, cream and navy alike */
+  /* One solid color that stands out on white, blue and night alike */
   .page-scrollbar-thumb::before {
-    background-color: #A84A06;
+    background-color: #E0244F;
     border-radius: 999px;
     content: "";
     inset: 5px 5px 5px auto;
@@ -206,18 +374,67 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .board-row {
-    animation: board-write 600ms steps(24) both;
-    animation-delay: calc(var(--row) * 140ms + 150ms);
-  }
+/* ---------- Motion: only while <html data-motion="on"> ---------- */
 
-  @keyframes board-write {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] {
+    & .traffic { animation: 18s linear infinite; }
+    & .traffic-row { animation-name: drive-row; }
+    & .traffic-row-back { animation-name: drive-row-back; }
+    & .traffic-column { animation-name: drive-column; }
+    & .traffic-column-back { animation-name: drive-column-back; }
+
+    & .map-waves { animation: flow 5s linear infinite; }
+    & .map-route-flow { animation: flow-back 900ms linear infinite; }
+    & .home-car { animation: home-ride 13s linear infinite; }
+    & .car-wheel { animation: spin 700ms linear infinite; transform-box: fill-box; transform-origin: center; }
+    & .car-body { animation: bump 420ms ease-in-out infinite alternate; }
+
+    & .cloud-a { animation: drift 70s linear -42s infinite; }
+    & .cloud-b { animation: drift 95s linear -30s infinite; }
+    & .cloud-c { animation: drift 80s linear -66s infinite; }
+    & .fog-a { animation: fog 26s ease-in-out infinite alternate; }
+    & .fog-b { animation: fog 34s ease-in-out infinite alternate-reverse; }
+    &[data-weather="storm"] .lightning { animation: lightning 9s linear infinite; }
+    &[data-weather="heat"] .weather-shade { animation: glare 5s ease-in-out infinite alternate; }
+
+    & .stars path { animation: twinkle 3.4s ease-in-out infinite; }
+
+    & .ride-in { animation: ride-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1.1) var(--delay, 0ms) backwards; }
+
+    /* Cards pull up as they scroll into view, and the series car drives its line */
+    @supports (animation-timeline: view()) {
+      & .pull-up { animation: pull-up linear both; animation-range: entry 0% entry 55%; animation-timeline: view(); }
+      & .trip-car { animation: trip linear both; animation-range: entry 40% cover 60%; animation-timeline: view(); }
     }
   }
 }
+
+@keyframes drive-row { from { translate: -80px calc(var(--at) * 1cqh - 50% - 5px); } to { translate: calc(100cqw + 80px) calc(var(--at) * 1cqh - 50% - 5px); } }
+@keyframes drive-row-back { from { translate: calc(100cqw + 80px) calc(var(--at) * 1cqh - 50% + 5px); } to { translate: -80px calc(var(--at) * 1cqh - 50% + 5px); } }
+@keyframes drive-column { from { translate: calc(var(--at) * 1cqw - 50% + 5px) -80px; } to { translate: calc(var(--at) * 1cqw - 50% + 5px) calc(100cqh + 80px); } }
+@keyframes drive-column-back { from { translate: calc(var(--at) * 1cqw - 50% - 5px) calc(100cqh + 80px); } to { translate: calc(var(--at) * 1cqw - 50% - 5px) -80px; } }
+
+/* Follows HOME_ROUTE in CityMap.tsx */
+@keyframes home-ride {
+  0% { opacity: 0; translate: 18cqw 82cqh; }
+  6% { opacity: 1; }
+  22% { translate: 18cqw 50cqh; }
+  80% { translate: 80cqw 50cqh; }
+  94% { opacity: 1; }
+  100% { opacity: 0; translate: 80cqw 22cqh; }
+}
+
+@keyframes flow { to { stroke-dashoffset: -60; } }
+@keyframes flow-back { to { stroke-dashoffset: -26; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes bump { to { translate: 0 -1.5px; } }
+@keyframes drift { from { translate: calc(100cqw + 60px); } to { translate: -260px; } }
+@keyframes fog { from { translate: -12%; } to { translate: 14%; } }
+@keyframes glare { to { opacity: 0.62; } }
+@keyframes twinkle { 50% { opacity: 0.25; } }
+/* One soft double flash every nine seconds, well under the seizure limit */
+@keyframes lightning { 0%, 91%, 94%, 100% { opacity: 0; } 92% { opacity: 0.55; } 96% { opacity: 0.35; } }
+@keyframes ride-in { from { opacity: 0; translate: 0 48px; } }
+@keyframes pull-up { from { translate: 0 64px; } }
+@keyframes trip { from { left: 0; } to { left: calc(100% - 4rem); } }

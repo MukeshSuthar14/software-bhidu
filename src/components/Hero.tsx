@@ -1,38 +1,39 @@
-import Image from "next/image";
 import Link from "next/link";
-import logo from "@/assets/logo.png";
-import { IndicatorBoard } from "@/components/IndicatorBoard";
-import type { VideoItem } from "@/types/video";
+import { DriverCard } from "@/components/sky/DriverCard";
 
-export function Hero({ latest }: { latest: VideoItem[] }) {
+const RIDES = [
+  { href: "/shorts", label: "Shorts", note: "1 minute se kam" },
+  { href: "/videos", label: "Videos", note: "Poora breakdown" },
+  { href: "/docs", label: "Docs", note: "Khel ke seekh" },
+  { href: "/#series", label: "Series", note: "Step by step" },
+];
+
+export function Hero() {
   return (
-    <section className="bg-linear-to-b from-lime from-[calc(100%-7rem)] to-night to-[calc(100%-7rem)]">
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
-        <div className="lime-field grid grid-cols-[1fr_auto] gap-x-4 lg:gap-x-10">
-          <h1 className="display col-span-2 flex flex-wrap items-baseline gap-x-[0.3em] text-[clamp(4rem,10.5vw,8.25rem)] lg:col-span-1">
-            <span>Dekh Bhidu</span>
-            <span lang="hi">देख भिडू</span>
-          </h1>
-          <p className="col-span-2 mt-5 max-w-xl text-xl leading-snug font-medium sm:text-2xl lg:col-span-1">
-            Backend &amp; System Design — bina boring theory. Databases, APIs,
-            protocols, and AI engineering explained with desi metaphors.
+    <section className="flex min-h-[40rem] items-center py-14">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-x-8 gap-y-24 px-4 sm:px-6">
+        <div lang="hi-Latn" className="ride-in w-full max-w-[29.5rem] rounded-[28px] bg-panel p-6 shadow-ride sm:p-8">
+          <h1 className="display text-[clamp(2.4rem,5vw,3.4rem)]">Kahan jaana hai, bhidu?</h1>
+          <p className="mt-2 mb-4 text-lg leading-snug text-mist">
+            Backend aur system design, bina boring theory.
           </p>
-          <div className="flex flex-wrap content-start gap-3 pt-7 pb-10">
-            <Link href="/shorts" className="btn btn-ink">
-              Watch shorts
-            </Link>
-            <Link href="/videos" className="btn">
-              Watch videos
-            </Link>
-          </div>
-          <Image
-            src={logo}
-            alt="Bhidu, the software.bhidu character"
-            sizes="(max-width: 640px) 144px, (max-width: 1024px) 208px, 352px"
-            className="w-36 self-end sm:w-52 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:w-88"
-          />
+          <ul>
+            {RIDES.map(({ href, label, note }) => (
+              <li key={label} className="border-t border-rule">
+                <Link href={href} className="group flex min-h-14 items-center justify-between gap-3">
+                  <span className="text-xl font-bold underline-offset-4 group-hover:underline">{label}</span>
+                  <span className="text-lg text-mist">{note}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/docs" className="btn btn-brand mt-3 min-h-14 w-full text-xl">
+            Chalo
+          </Link>
         </div>
-        <IndicatorBoard videos={latest} />
+        <div className="w-full max-w-85 max-md:mx-auto">
+          <DriverCard isHome />
+        </div>
       </div>
     </section>
   );

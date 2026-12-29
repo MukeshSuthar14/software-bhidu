@@ -14,6 +14,28 @@ export const SERIES_LIST: SeriesConfig[] = [
       "JFkKj5cxuq4",
     ],
   },
+  {
+    slug: "chalo-system-design",
+    title: "Chalo App System Design",
+    description:
+      "Build an Uber-like app called Chalo, one concept at a time: client-server, database, cache, load balancer, queue, and scaling.",
+    videoIds: [
+      "TbiDBMjiGGQ",
+      "6jN-U9gmW_U",
+      "EoUHAyKNQt8",
+      "CotFRaMp-HY",
+      "5RdrFr2fA8Y",
+      "1dq0w0oIVTk",
+      "mLR-SLlWZsU",
+    ],
+  },
+  {
+    slug: "ai-engineering",
+    title: "AI Engineering",
+    description:
+      "AI for backend developers: AI vs ML vs Deep Learning vs GenAI, how a machine learns, and how MCP connects AI to your tools.",
+    videoIds: ["8zlDWlxO1nM", "-4vOpYk0aH4", "Zf9ietG0Cb4"],
+  },
 ];
 
 export function getSeriesBySlug(slug: string): SeriesConfig | undefined {

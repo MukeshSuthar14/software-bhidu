@@ -38,7 +38,7 @@ export function MobileMenu({ children }: { children: React.ReactNode }) {
         onClick={(event) => {
           if (event.target instanceof Element && event.target.closest("a")) setIsOpen(false);
         }}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b-2 border-board bg-lime px-4 pt-2 pb-5"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-rule bg-panel px-4 pt-2 pb-5"
       >
         {children}
       </div>

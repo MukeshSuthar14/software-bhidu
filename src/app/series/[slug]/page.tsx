@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import Loading from "@/app/loading";
 import { PageHeader } from "@/components/PageHeader";
+import { Sheet } from "@/components/Sheet";
 import { SampleNotice } from "@/components/SampleNotice";
 import { SeriesRoute } from "@/components/SeriesRoute";
 import { getSeriesBySlug, getSeriesVideos, SERIES_LIST } from "@/data/series";
@@ -28,7 +31,16 @@ export async function generateMetadata({
   };
 }
 
-export default async function SeriesPage({ params }: SeriesPageProps) {
+// The boundary keeps `params` out of the App Shell that all series links share.
+export default function SeriesPage({ params }: SeriesPageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Series params={params} />
+    </Suspense>
+  );
+}
+
+async function Series({ params }: SeriesPageProps) {
   const { slug } = await params;
   const series = getSeriesBySlug(slug);
 
@@ -40,20 +52,20 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
   const episodes = getSeriesVideos(series, videos);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <>
       <PageHeader title={series.title} description={series.description}>
         {isSample && <SampleNotice />}
       </PageHeader>
 
-      {episodes.length === 0 ? (
-        <p className="text-lg text-mist">
-          No episodes yet. They appear here once they are added to the series.
-        </p>
-      ) : (
-        <div className="max-w-4xl">
+      <Sheet>
+        {episodes.length === 0 ? (
+          <p className="text-lg text-mist">
+            No episodes yet. They appear here once they are added to the series.
+          </p>
+        ) : (
           <SeriesRoute videos={episodes} showDescriptions />
-        </div>
-      )}
-    </section>
+        )}
+      </Sheet>
+    </>
   );
 }

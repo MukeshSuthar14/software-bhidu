@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "software.bhidu: backend made simple";
+export const alt = "Software Bhidu: backend made simple";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,12 +23,12 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "48px 72px 72px",
-          background: "#F59E0B",
-          color: "#0E1012",
+          background: "#6FC0EA",
+          color: "#17131F",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 200, letterSpacing: -4, lineHeight: 1 }}>Dekh Bhidu</div>
+          <div style={{ fontSize: 150, letterSpacing: -4, lineHeight: 1 }}>Chalo, bhidu?</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:image/png;base64,${logo}`}
@@ -41,14 +41,15 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            background: "#0E1012",
-            color: "#F59E0B",
+            background: "#FF2E63",
+            color: "#17131F",
             fontSize: 60,
             padding: "36px 44px",
+            borderRadius: 32,
           }}
         >
           <span>Backend made simple</span>
-          <span>software.bhidu</span>
+          <span>Software Bhidu</span>
         </div>
       </div>
     ),
