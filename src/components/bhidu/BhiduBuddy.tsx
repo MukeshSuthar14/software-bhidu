@@ -10,7 +10,7 @@ import { useSky } from "@/components/sky/useSky";
 import {
   PAGE_ROASTS, PHASE_ROASTS, RIGHT_LINES, ROASTS, WEATHER_ROASTS, WRONG_LINES, type Roast,
 } from "@/data/roasts";
-import { getBhidu, getServerBhidu, setBhidu, subscribeBhidu } from "@/lib/bhiduPlace";
+import { CARD_PAGES, getBhidu, getServerBhidu, setBhidu, subscribeBhidu } from "@/lib/bhiduPlace";
 import { CHEER_EVENT } from "@/lib/cheer";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
@@ -21,7 +21,7 @@ const REACT_MS = 3_800;
 /** Every second turn is a full-screen skit, the others are roasts */
 const SKIT_EVERY = 2;
 
-/** On Home, Bhidu jumps out when their head reaches the header, and flies back once half of them would show */
+/** On pages with a card, Bhidu jumps out when their head reaches the header, and flies back once half of them would show */
 const LEAVE_TOP = 72;
 const RETURN_TOP = -80;
 
@@ -72,7 +72,7 @@ function spotOf({ left, width, bottom, height }: DOMRect): Spot {
 
 const personIn = (card: HTMLElement) => card.querySelector(".person")!.getBoundingClientRect();
 
-/** Bhidu in the corner of every page, and in the hero card at the top of Home: roasts on a timer, on tap, and after each docs answer. */
+/** Bhidu in the corner of every page, or in the card at the top of Home and About: roasts on a timer, on tap, and after each docs answer. */
 export function BhiduBuddy() {
   const pathname = usePathname();
   const sky = useSky();
@@ -82,7 +82,7 @@ export function BhiduBuddy() {
   const [from, setFrom] = useState<Spot | null>(null);
 
   const bhidu = useSyncExternalStore(subscribeBhidu, getBhidu, getServerBhidu);
-  const place = pathname === "/" ? bhidu.place : "corner";
+  const place = CARD_PAGES.includes(pathname) ? bhidu.place : "corner";
   const { card } = bhidu;
   const corner = useRef<HTMLButtonElement>(null);
   const scrollDirection = useRef(0);

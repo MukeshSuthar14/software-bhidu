@@ -32,7 +32,7 @@ export function Hero() {
           </Link>
         </div>
         <div className="w-full max-w-85 max-md:mx-auto">
-          <DriverCard isHome />
+          <DriverCard />
         </div>
       </div>
     </section>

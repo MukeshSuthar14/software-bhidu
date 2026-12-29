@@ -27,20 +27,19 @@ const ACTS: Act[] = ["wave", "chai", "code", "watch", "coffee", "dance", "jump",
 const AUTO_ACTS = 6;
 const ACT_MS = 9_000;
 
-interface DriverCardProps {
-  /** On Home there is one Bhidu, who leaves this card for the corner when the visitor scrolls down */
-  isHome?: boolean;
-}
-
-/** Bhidu at the window. The sky behind and what they wear follow the weather. */
-export function DriverCard({ isHome = false }: DriverCardProps) {
+/**
+ * Bhidu at the window. The sky behind and what they wear follow the weather.
+ * There is only one Bhidu, who leaves this card for the corner when the visitor scrolls down.
+ * Pages that show this card must be listed in CARD_PAGES in lib/bhiduPlace.ts.
+ */
+export function DriverCard() {
   const sky = useSky();
   const [actIndex, setActIndex] = useState(0);
   const card = useRef<HTMLDivElement>(null);
   const bhidu = useSyncExternalStore(subscribeBhidu, getBhidu, getServerBhidu);
-  const isOut = isHome && bhidu.place !== "card";
-  const isInSkit = isHome && bhidu.isInSkit;
-  const roast = isHome && !isOut ? bhidu.roast : null;
+  const isOut = bhidu.place !== "card";
+  const isInSkit = bhidu.isInSkit;
+  const roast = !isOut ? bhidu.roast : null;
 
   const isPaused = (sky?.isStill ?? true) || isOut || isInSkit || roast !== null;
   useEffect(() => {
@@ -49,12 +48,11 @@ export function DriverCard({ isHome = false }: DriverCardProps) {
     return () => clearTimeout(timer);
   }, [actIndex, isPaused]);
 
-  // Next.js keeps Home in the DOM after leaving it, but does run this cleanup
+  // Next.js keeps visited pages in the DOM after leaving them, but does run this cleanup
   useLayoutEffect(() => {
-    if (!isHome) return;
     setBhidu({ card: card.current });
     return () => setBhidu({ card: null });
-  }, [isHome]);
+  }, []);
 
   let line = "Tera driver. Chai saath mein.";
   if (isOut) line = "Bhidu neeche gaya hai. Upar scroll kar, jet se aayega.";

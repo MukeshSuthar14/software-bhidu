@@ -1,11 +1,14 @@
 import type { Roast } from "@/data/roasts";
 
-/** Where Bhidu is on Home: in the hero card, in the corner, or on the way between them */
+/** Pages with a DriverCard, where Bhidu starts in the card instead of the corner */
+export const CARD_PAGES = ["/", "/about"];
+
+/** Where Bhidu is on those pages: in the card, in the corner, or on the way between them */
 export type Place = "card" | "corner" | "jump" | "jet";
 
 interface BhiduState {
   place: Place;
-  /** Home's hero card. Null whenever Home is not the page on screen. */
+  /** The card on the page on screen. Null when that page has none. */
   card: HTMLElement | null;
   roast: Roast | null;
   isInSkit: boolean;
