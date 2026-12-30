@@ -1,7 +1,10 @@
 import type { Roast } from "@/data/roasts";
 
-/** Pages with a DriverCard, where Bhidu starts in the card instead of the corner */
-export const CARD_PAGES = ["/", "/about"];
+/**
+ * Pages with a DriverCard, where Bhidu starts in the card instead of the corner.
+ * "/index" is the home page too: Vercel uses that path when it regenerates the page's HTML.
+ */
+export const CARD_PAGES = ["/", "/index", "/about"];
 
 /** Where Bhidu is on those pages: in the card, in the corner, or on the way between them */
 export type Place = "card" | "corner" | "jump" | "jet";
